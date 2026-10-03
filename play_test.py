@@ -1,22 +1,13 @@
-def all_unique_chars(s):
+def most_frequent(nums):
     freq = {}
-    store = []
-    for char in s:
-        freq[char] = freq.get(char, 0) + 1
-    for char in s:
-        if freq[char] == 1:
-            store.append(char)
-    return store 
-    
-print(all_unique_chars("ayush"))
-
-def remove_duplicates(nums):
-    seen = set()
-    result = []
     for num in nums:
-        if num not in seen:
-            seen.add(num)
-            result.append(num)
-    return seen,result
-
-print(remove_duplicates([1,2,2,3,4,4,5]))
+        if num in freq:
+            freq[num] += 1
+        else:
+            freq[num] = 1
+    max_count= max(freq.values())
+    for num, count in freq.items():
+        if count == max_count:
+            return num
+print(most_frequent([1,2,2,3,3,3,4,4,4,4,5,5,5,5,5]))
+        
