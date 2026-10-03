@@ -8,7 +8,7 @@ def temp_subdir(tmp_path):
     subdir = tmp_path / "subdir"
     subdir.mkdir()
     yield subdir
-
+  
 @pytest.fixture
 def sqlite_db(tmp_path):
     """Create a temporary SQLite database file and return its path."""
@@ -16,6 +16,7 @@ def sqlite_db(tmp_path):
     import sqlite3
     conn = sqlite3.connect(db_file)
     conn.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")
+    conn.execute("INSERT INTO users (name) VALUES ('Alice'), ('Bob')")
     conn.commit()
     conn.close()
     yield db_file
@@ -58,3 +59,8 @@ def temp_example_file(tmp_path):
     file_path.write_text("hello from pytest")
     yield file_path
     # Teardown happens after the test finishes.
+
+@pytest.fixture(scope="session")
+def global_config():
+    # Created once and shared by all tests in the run
+    return {"api_url": "https://api.example.com/data"}
