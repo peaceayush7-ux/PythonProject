@@ -29,3 +29,18 @@ def test(number, is_odd="False",is_even = "True"):
     print("Test function")
 test(1, is_odd ='False', is_even = 'True')
 
+# Example 1: *args and **kwargs
+
+def demo(*args, **kwargs):
+    print("args:", args)
+    print("kwargs:", kwargs)
+
+demo(10, 20, 30, name="Alice", city="Paris")
+
+# Example 2: *numbers
+
+def add_all(*numbers):
+    return sum(numbers)
+
+print(add_all(1, 2, 3, 4))
+
